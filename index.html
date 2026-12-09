@@ -1999,6 +1999,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;div class=&quot;ad-plan-choices&quot;&gt;
       &lt;label class=&quot;form-label&quot; for=&quot;ad-plan-baseline&quot;&gt;广告费不变时，净收入的基线增长：&lt;strong id=&quot;ad-plan-baseline-value&quot;&gt;10%&lt;/strong&gt;&lt;/label&gt;
       &lt;input class=&quot;form-range&quot; id=&quot;ad-plan-baseline&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;20&quot; step=&quot;1&quot; value=&quot;10&quot; aria-label=&quot;广告费不变时的净收入基线增长百分比&quot;&gt;
+      &lt;label class=&quot;form-label&quot; for=&quot;ad-plan-spillover&quot;&gt;新增投放收入中，计入自然营收余项的比例：&lt;strong id=&quot;ad-plan-spillover-value&quot;&gt;25%&lt;/strong&gt;&lt;/label&gt;
+      &lt;input class=&quot;form-range&quot; id=&quot;ad-plan-spillover&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;50&quot; step=&quot;5&quot; value=&quot;25&quot; aria-label=&quot;新增投放收入计入自然营收余项的比例&quot;&gt;
       &lt;table class=&quot;table table-sm&quot; aria-label=&quot;六档广告费增长对应的净收入增长&quot;&gt;
         &lt;thead&gt;&lt;tr&gt;&lt;th&gt;2027 广告费同比&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;2027 净收入同比&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
         &lt;tbody id=&quot;ad-plan-options&quot;&gt;&lt;/tbody&gt;
@@ -2012,17 +2014,27 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;h3 id=&quot;ad-plan-selected&quot;&gt;广告费 +20% 情景&lt;/h3&gt;
     &lt;span id=&quot;ad-plan-ratio&quot; class=&quot;tabular-nums&quot; aria-live=&quot;polite&quot;&gt;&lt;/span&gt;
   &lt;/div&gt;
+  &lt;h4 class=&quot;ad-plan-table-title&quot;&gt;收入与总投放&lt;/h4&gt;
   &lt;div class=&quot;table-responsive&quot;&gt;
-    &lt;table class=&quot;table ad-plan-detail&quot; aria-label=&quot;2025年至2027年收入和广告费对照，金额为百万美元，每格下方为同比&quot;&gt;
+    &lt;table class=&quot;table ad-plan-detail&quot; aria-label=&quot;2025年至2027年收入与总投放，金额为百万美元，每格下方为同比&quot;&gt;
       &lt;thead&gt;&lt;tr&gt;
         &lt;th&gt;年份&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;净收入&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;广告费&lt;/th&gt;
-        &lt;th class=&quot;text-end&quot;&gt;广告归因营收&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;自然营收余项&lt;/th&gt;
-        &lt;th class=&quot;text-end&quot;&gt;站内广告费&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;站外广告费&lt;/th&gt;
+        &lt;th class=&quot;text-end&quot;&gt;总 ROAS&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;广告归因营收&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;自然营收余项&lt;/th&gt;
       &lt;/tr&gt;&lt;/thead&gt;
       &lt;tbody id=&quot;ad-plan-detail&quot;&gt;&lt;/tbody&gt;
     &lt;/table&gt;
   &lt;/div&gt;
-  &lt;p class=&quot;text-small text-muted&quot;&gt;金额单位：百万美元。2026 年为前 11 个月年化预计。2027 年沿用截图中的“广告费增长—收入增长”预测点作线性插值；广告费不变时的基线增长按 2026 年广告归因营收与自然营收占比分摊，新增投放对应的收入计入广告归因营收；2027 年站内与站外广告费按 6:1 分配。广告归因营收尚未扣除站内外重复归因。&lt;/p&gt;
+  &lt;h4 class=&quot;ad-plan-table-title&quot;&gt;站内与站外投放&lt;/h4&gt;
+  &lt;div class=&quot;table-responsive&quot;&gt;
+    &lt;table class=&quot;table ad-plan-detail&quot; aria-label=&quot;2025年至2027年站内外广告费与各自ROAS，金额为百万美元，每格下方为同比&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;
+        &lt;th&gt;年份&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;站内广告费&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;站内广告 ROAS&lt;/th&gt;
+        &lt;th class=&quot;text-end&quot;&gt;站外广告费&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;站外广告 ROAS&lt;/th&gt;
+      &lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody id=&quot;ad-plan-channel-detail&quot;&gt;&lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;text-small text-muted&quot;&gt;金额单位：百万美元。总 ROAS＝净收入÷广告费；站内外 ROAS＝各自广告归因营收÷各自广告费。2026 年为前 11 个月年化预计。2027 年收入曲线沿用 2026 年初预测点插值；广告费不变时的基线增长按 2026 年广告归因与自然营收占比分摊，新增投放收入按上方比例分给自然营收余项。2027 年站内外广告费按 6:1 分配，归因营收按 2026 年两端 ROAS 加权分配；站内外重复归因仍未扣除。&lt;/p&gt;
 &lt;/section&gt;
 &lt;style&gt;
   #ad-plan { display:grid; gap:calc(var(--font-size-base) * 1.2); }
@@ -2040,6 +2052,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   #ad-plan .ad-plan-plot svg .option-dot { fill:var(--card); stroke:var(--viz-series-1); stroke-width:2; }
   #ad-plan .ad-plan-plot svg .selected-dot { fill:var(--viz-series-1); stroke:var(--card); stroke-width:2; }
   #ad-plan .ad-plan-detail-heading { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base) * .7); justify-content:space-between; align-items:baseline; }
+  #ad-plan .ad-plan-table-title { margin:0; font-size:1rem; }
   #ad-plan .ad-plan-detail th:first-child { text-align:left; }
   #ad-plan .ad-plan-detail td { text-align:right; white-space:nowrap; }
   #ad-plan .ad-plan-detail td:first-child { text-align:left; }
@@ -2053,17 +2066,20 @@ html&gt;body{padding:0}&lt;/style&gt;
 (() =&gt; {
   const root=document.getElementById(&#x27;ad-plan&#x27;);
   const slider=root.querySelector(&#x27;#ad-plan-baseline&#x27;);
+  const spilloverSlider=root.querySelector(&#x27;#ad-plan-spillover&#x27;);
   const baselineValue=root.querySelector(&#x27;#ad-plan-baseline-value&#x27;);
+  const spilloverValue=root.querySelector(&#x27;#ad-plan-spillover-value&#x27;);
   const optionsBody=root.querySelector(&#x27;#ad-plan-options&#x27;);
   const detailBody=root.querySelector(&#x27;#ad-plan-detail&#x27;);
+  const channelDetailBody=root.querySelector(&#x27;#ad-plan-channel-detail&#x27;);
   const selectedTitle=root.querySelector(&#x27;#ad-plan-selected&#x27;);
   const ratioText=root.querySelector(&#x27;#ad-plan-ratio&#x27;);
   const svg=root.querySelector(&#x27;#ad-plan-chart&#x27;);
   const options=[0,.1,.2,.3,.5,1];
   const sourceCurve=[[0,0],[.139,.11],[.327,.18],[.545,.25],[.796,.32],[1.094,.39],[1.445,.46]];
   const history=[
-    {year:2025,revenue:150816456,spend:10914143,adRevenue:90427959,organic:60388497,inside:9342130,outside:1572013},
-    {year:2026,revenue:192000000,spend:17599915.8965601,adRevenue:126245462.646568,organic:65754537.353432,inside:14771189.4869064,outside:2828726.40965366}
+    {year:2025,revenue:150816456,spend:10914143,adRevenue:90427959,organic:60388497,inside:9342130,outside:1572013,insideRevenue:74035447,outsideRevenue:16392512},
+    {year:2026,revenue:192000000,spend:17599915.8965601,adRevenue:126245462.646568,organic:65754537.353432,inside:14771189.4869064,outside:2828726.40965366,insideRevenue:101921026.856287,outsideRevenue:24324435.7902807}
   ];
   let selected=.2;
   const ns=&#x27;http://www.w3.org/2000/svg&#x27;;
@@ -2078,11 +2094,36 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
     return sourceCurve.at(-1)[1];
   }
-  function forecast(x,g){
+  function forecast(x,g,spillover){
     const p=history[1],added=p.revenue*response(x);
+    const adRevenue=p.adRevenue*(1+g)+added*(1-spillover);
+    const insideWeight=(6*p.insideRevenue/p.inside)/(6*p.insideRevenue/p.inside+p.outsideRevenue/p.outside);
     return {year:2027,revenue:p.revenue*(1+g+response(x)),spend:p.spend*(1+x),
-      adRevenue:p.adRevenue*(1+g)+added,organic:p.organic*(1+g),
-      inside:p.spend*(1+x)*6/7,outside:p.spend*(1+x)/7};
+      adRevenue,organic:p.organic*(1+g)+added*spillover,
+      inside:p.spend*(1+x)*6/7,outside:p.spend*(1+x)/7,
+      insideRevenue:adRevenue*insideWeight,outsideRevenue:adRevenue*(1-insideWeight)};
+  }
+  function measure(row,field){
+    if(field===&#x27;totalROAS&#x27;)return row.revenue/row.spend;
+    if(field===&#x27;insideROAS&#x27;)return row.insideRevenue/row.inside;
+    if(field===&#x27;outsideROAS&#x27;)return row.outsideRevenue/row.outside;
+    return row[field];
+  }
+  function renderTable(body,fields,rows){
+    body.replaceChildren();
+    rows.forEach((row,i)=&gt;{
+      const tr=document.createElement(&#x27;tr&#x27;);if(i===2)tr.className=&#x27;forecast&#x27;;
+      const year=document.createElement(&#x27;td&#x27;);year.textContent=i===2?&#x27;2027 情景&#x27;:i===1?&#x27;2026 预计&#x27;:&#x27;2025&#x27;;tr.appendChild(year);
+      for(const field of fields){
+        const value=measure(row,field),prior=i?measure(rows[i-1],field):0;
+        const td=document.createElement(&#x27;td&#x27;);
+        const amount=document.createElement(&#x27;span&#x27;);amount.className=&#x27;amount&#x27;;amount.textContent=field.endsWith(&#x27;ROAS&#x27;)?`${value.toFixed(1)}×`:fmtAmount.format(value/1e6);
+        const yoy=document.createElement(&#x27;span&#x27;);yoy.className=&#x27;yoy&#x27;;
+        yoy.textContent=i===0?&#x27;—&#x27;:`同比 ${value&gt;=prior?&#x27;+&#x27;:&#x27;&#x27;}${fmtPct.format(value/prior-1)}`;
+        td.append(amount,yoy);tr.appendChild(td);
+      }
+      body.appendChild(tr);
+    });
   }
   function svgEl(tag,attrs,text){
     const el=document.createElementNS(ns,tag);
@@ -2120,7 +2161,9 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   function draw(){
     const g=Number(slider.value)/100;
+    const spillover=Number(spilloverSlider.value)/100;
     baselineValue.textContent=`${slider.value}%`;
+    spilloverValue.textContent=`${spilloverSlider.value}%`;
     optionsBody.replaceChildren();
     for(const x of options){
       const tr=document.createElement(&#x27;tr&#x27;);if(x===selected)tr.className=&#x27;selected&#x27;;
@@ -2131,26 +2174,15 @@ html&gt;body{padding:0}&lt;/style&gt;
       const second=document.createElement(&#x27;td&#x27;);second.className=&#x27;text-end tabular-nums&#x27;;
       second.textContent=`+${fmtPct.format(g+response(x))}`;tr.append(first,second);optionsBody.appendChild(tr);
     }
-    const current=forecast(selected,g),rows=[...history,current];
+    const current=forecast(selected,g,spillover),rows=[...history,current];
     selectedTitle.textContent=`广告费 +${Math.round(selected*100)}% 情景`;
     ratioText.textContent=`费比：2026 ${fmtPct.format(history[1].spend/history[1].revenue)} → 2027 ${fmtPct.format(current.spend/current.revenue)}`;
-    detailBody.replaceChildren();
-    const fields=[&#x27;revenue&#x27;,&#x27;spend&#x27;,&#x27;adRevenue&#x27;,&#x27;organic&#x27;,&#x27;inside&#x27;,&#x27;outside&#x27;];
-    rows.forEach((row,i)=&gt;{
-      const tr=document.createElement(&#x27;tr&#x27;);if(i===2)tr.className=&#x27;forecast&#x27;;
-      const year=document.createElement(&#x27;td&#x27;);year.textContent=i===2?&#x27;2027 情景&#x27;:i===1?&#x27;2026 预计&#x27;:&#x27;2025&#x27;;tr.appendChild(year);
-      for(const field of fields){
-        const td=document.createElement(&#x27;td&#x27;);
-        const amount=document.createElement(&#x27;span&#x27;);amount.className=&#x27;amount&#x27;;amount.textContent=fmtAmount.format(row[field]/1e6);
-        const yoy=document.createElement(&#x27;span&#x27;);yoy.className=&#x27;yoy&#x27;;
-        yoy.textContent=i===0?&#x27;—&#x27;:`同比 ${row[field]&gt;=rows[i-1][field]?&#x27;+&#x27;:&#x27;&#x27;}${fmtPct.format(row[field]/rows[i-1][field]-1)}`;
-        td.append(amount,yoy);tr.appendChild(td);
-      }
-      detailBody.appendChild(tr);
-    });
+    renderTable(detailBody,[&#x27;revenue&#x27;,&#x27;spend&#x27;,&#x27;totalROAS&#x27;,&#x27;adRevenue&#x27;,&#x27;organic&#x27;],rows);
+    renderTable(channelDetailBody,[&#x27;inside&#x27;,&#x27;insideROAS&#x27;,&#x27;outside&#x27;,&#x27;outsideROAS&#x27;],rows);
     drawChart(g);
   }
   slider.addEventListener(&#x27;input&#x27;,draw);
+  spilloverSlider.addEventListener(&#x27;input&#x27;,draw);
   draw();
 })();
 &lt;/script&gt;
