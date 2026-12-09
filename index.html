@@ -1995,15 +1995,12 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/script&gt;
 &lt;section id=&quot;ad-plan&quot; aria-label=&quot;2027广告预算与收入情景&quot;&gt;
   &lt;h2&gt;2027 广告预算与收入情景&lt;/h2&gt;
+  &lt;div class=&quot;ad-plan-baseline&quot;&gt;
+    &lt;label class=&quot;form-label&quot; for=&quot;ad-plan-baseline&quot;&gt;广告费不变时，净收入的基线增长：&lt;strong id=&quot;ad-plan-baseline-value&quot;&gt;10%&lt;/strong&gt;&lt;/label&gt;
+    &lt;input class=&quot;form-range&quot; id=&quot;ad-plan-baseline&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;20&quot; step=&quot;1&quot; value=&quot;10&quot; aria-label=&quot;广告费不变时的净收入基线增长百分比&quot;&gt;
+  &lt;/div&gt;
   &lt;div class=&quot;ad-plan-top&quot;&gt;
     &lt;div class=&quot;ad-plan-choices&quot;&gt;
-      &lt;label class=&quot;form-label&quot; for=&quot;ad-plan-baseline&quot;&gt;广告费不变时，净收入的基线增长：&lt;strong id=&quot;ad-plan-baseline-value&quot;&gt;10%&lt;/strong&gt;&lt;/label&gt;
-      &lt;input class=&quot;form-range&quot; id=&quot;ad-plan-baseline&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;20&quot; step=&quot;1&quot; value=&quot;10&quot; aria-label=&quot;广告费不变时的净收入基线增长百分比&quot;&gt;
-      &lt;div class=&quot;ad-plan-assumption&quot;&gt;
-        &lt;strong&gt;新增投放的边际自然贡献&lt;/strong&gt;
-        &lt;svg id=&quot;ad-plan-spillover-chart&quot; viewBox=&quot;0 0 320 105&quot; role=&quot;img&quot; aria-label=&quot;随广告费增幅上升，新增收入计入自然营收的边际比例连续下降&quot;&gt;&lt;/svg&gt;
-        &lt;span&gt;前 10% 约 35%，10%–20% 约 25%，20%–30% 约 15%；此后继续递减。&lt;/span&gt;
-      &lt;/div&gt;
       &lt;table class=&quot;table table-sm&quot; aria-label=&quot;六档广告费增长对应的净收入增长&quot;&gt;
         &lt;thead&gt;&lt;tr&gt;&lt;th&gt;2027 广告费同比&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;2027 净收入同比&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
         &lt;tbody id=&quot;ad-plan-options&quot;&gt;&lt;/tbody&gt;
@@ -2041,14 +2038,10 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/section&gt;
 &lt;style&gt;
   #ad-plan { display:grid; gap:calc(var(--font-size-base) * 1.2); }
-  #ad-plan .ad-plan-top { display:grid; grid-template-columns:minmax(280px, .85fr) minmax(380px, 1.15fr); gap:calc(var(--font-size-base) * 1.2); align-items:start; }
-  #ad-plan .ad-plan-choices { display:grid; gap:calc(var(--font-size-base) * .65); }
-  #ad-plan .ad-plan-assumption { display:grid; gap:.3rem; padding:.7rem .85rem; border:1px solid var(--border); border-radius:.5rem; font-size:.85rem; color:var(--muted-foreground); }
-  #ad-plan .ad-plan-assumption strong { color:var(--foreground); }
-  #ad-plan .ad-plan-assumption svg { width:100%; height:auto; }
-  #ad-plan .ad-plan-assumption svg .axis { stroke:var(--muted-foreground); stroke-width:1; }
-  #ad-plan .ad-plan-assumption svg .curve { fill:none; stroke:var(--viz-series-2); stroke-width:2.5; }
-  #ad-plan .ad-plan-assumption svg text { fill:var(--muted-foreground); font:10px system-ui,sans-serif; }
+  #ad-plan .ad-plan-baseline { display:flex; align-items:center; flex-wrap:wrap; gap:.8rem 1.2rem; }
+  #ad-plan .ad-plan-baseline .form-label { margin:0; }
+  #ad-plan .ad-plan-baseline .form-range { flex:1; min-width:220px; max-width:520px; }
+  #ad-plan .ad-plan-top { display:grid; grid-template-columns:minmax(280px, .9fr) minmax(380px, 1.1fr); gap:calc(var(--font-size-base) * 1.6); align-items:center; }
   #ad-plan .ad-plan-choices .table { margin:0; }
   #ad-plan .ad-plan-choices .table td, #ad-plan .ad-plan-choices .table th { vertical-align:middle; }
   #ad-plan .ad-plan-choices .table tr.selected td { background:var(--accent); color:var(--accent-foreground); }
@@ -2069,14 +2062,13 @@ html&gt;body{padding:0}&lt;/style&gt;
   #ad-plan .ad-plan-detail .yoy { display:block; color:var(--muted-foreground); font-variant-numeric:tabular-nums; }
   #ad-plan .ad-plan-detail tr.forecast td { background:var(--accent); color:var(--accent-foreground); }
   #ad-plan .ad-plan-detail tr.forecast .yoy { color:var(--accent-foreground); opacity:.75; }
-  @media(max-width:760px) { #ad-plan .ad-plan-top { grid-template-columns:1fr; } }
+  @media(max-width:760px) { #ad-plan .ad-plan-top { grid-template-columns:1fr; } #ad-plan .ad-plan-baseline .form-range { max-width:none; } }
 &lt;/style&gt;
 &lt;script&gt;
 (() =&gt; {
   const root=document.getElementById(&#x27;ad-plan&#x27;);
   const slider=root.querySelector(&#x27;#ad-plan-baseline&#x27;);
   const baselineValue=root.querySelector(&#x27;#ad-plan-baseline-value&#x27;);
-  const spilloverSvg=root.querySelector(&#x27;#ad-plan-spillover-chart&#x27;);
   const optionsBody=root.querySelector(&#x27;#ad-plan-options&#x27;);
   const detailBody=root.querySelector(&#x27;#ad-plan-detail&#x27;);
   const channelDetailBody=root.querySelector(&#x27;#ad-plan-channel-detail&#x27;);
@@ -2102,7 +2094,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
     return sourceCurve.at(-1)[1];
   }
-  function marginalOrganicShare(x){return .38/(1+(x/.2)**2);}
   function organicIncrement(x){
     let total=0;
     for(let i=1;i&lt;sourceCurve.length;i++){
@@ -2150,23 +2141,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,String(value));
     if(text!==undefined) el.textContent=text;
     svg.appendChild(el); return el;
-  }
-  function drawSpilloverChart(){
-    const doc=document.createElementNS.bind(document,ns);
-    const make=(tag,attrs,label)=&gt;{
-      const el=doc(tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));
-      if(label!==undefined)el.textContent=label;spilloverSvg.appendChild(el);
-    };
-    make(&#x27;line&#x27;,{x1:31,y1:10,x2:31,y2:79,class:&#x27;axis&#x27;});
-    make(&#x27;line&#x27;,{x1:31,y1:79,x2:310,y2:79,class:&#x27;axis&#x27;});
-    for(const [x,label] of [[31,&#x27;0%&#x27;],[87,&#x27;20%&#x27;],[171,&#x27;50%&#x27;],[310,&#x27;100%&#x27;]])make(&#x27;text&#x27;,{x,y:95,&#x27;text-anchor&#x27;:&#x27;middle&#x27;},label);
-    make(&#x27;text&#x27;,{x:26,y:17,&#x27;text-anchor&#x27;:&#x27;end&#x27;},&#x27;40%&#x27;);
-    make(&#x27;text&#x27;,{x:26,y:79,&#x27;text-anchor&#x27;:&#x27;end&#x27;},&#x27;0%&#x27;);
-    let d=&#x27;&#x27;;for(let i=0;i&lt;=100;i++){
-      const x=i/100,y=marginalOrganicShare(x);
-      d+=`${i?&#x27;L&#x27;:&#x27;M&#x27;}${(31+279*x).toFixed(1)} ${(79-69*y/.4).toFixed(1)} `;
-    }
-    make(&#x27;path&#x27;,{d,class:&#x27;curve&#x27;});
   }
   function drawChart(g){
     const W=620,H=300,L=50,R=25,T=25,B=48,xMax=1,yMax=.65;
@@ -2217,7 +2191,6 @@ html&gt;body{padding:0}&lt;/style&gt;
     drawChart(g);
   }
   slider.addEventListener(&#x27;input&#x27;,draw);
-  drawSpilloverChart();
   draw();
 })();
 &lt;/script&gt;
